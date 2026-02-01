@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CorePlayBlox - Plataforma multijugador</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Pantalla de autenticación (login/registro) -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-box">
+      <h1>CorePlayBlox</h1>
+      <p class="auth-subtitle">Plataforma multijugador</p>
+      <div id="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Iniciar sesión</button>
+        <button type="button" class="auth-tab" data-tab="register">Registrarse</button>
+      </div>
+      <form id="login-form" class="auth-form">
+        <input type="text" id="login-username" placeholder="Usuario" required autocomplete="username">
+        <input type="password" id="login-password" placeholder="Contraseña" required autocomplete="current-password">
+        <button type="submit">Entrar</button>
+        <p id="auth-error" class="auth-error"></p>
+      </form>
+      <form id="register-form" class="auth-form hidden">
+        <input type="text" id="register-username" placeholder="Usuario (mín. 3)" required autocomplete="username">
+        <input type="password" id="register-password" placeholder="Contraseña (mín. 4)" required autocomplete="new-password">
+        <button type="submit">Crear cuenta</button>
+        <p id="register-error" class="auth-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Menú principal (visible tras login) -->
+  <div id="main-screen" class="screen">
+    <header class="main-header">
+      <h2>CorePlayBlox</h2>
+      <div class="header-right">
+        <span id="header-robux" class="robux-badge">0</span>
+        <span id="header-username" class="username-badge"></span>
+        <button type="button" id="btn-logout">Salir</button>
+      </div>
+    </header>
+    <nav class="main-nav">
+      <button type="button" class="nav-btn active" data-section="games">Juegos</button>
+      <button type="button" class="nav-btn" data-section="avatar">Avatar</button>
+      <button type="button" class="nav-btn" data-section="robux">Robux</button>
+      <button type="button" class="nav-btn" data-section="chat">Chat</button>
+      <button type="button" class="nav-btn" data-section="settings">Ajustes</button>
+    </nav>
+    <main class="main-content">
+      <!-- Sección Juegos -->
+      <section id="section-games" class="content-section active">
+        <h3>Juegos</h3>
+        <div class="games-grid">
+          <div class="game-card" data-game="arena">
+            <div class="game-card-preview arena-preview"></div>
+            <h4>Arena Multijugador</h4>
+            <p>Mueve tu avatar en un mapa compartido con otros jugadores.</p>
+            <button type="button" class="btn-play">Jugar</button>
+          </div>
+        </div>
+      </section>
+      <!-- Sección Avatar -->
+      <section id="section-avatar" class="content-section">
+        <h3>Avatar</h3>
+        <div class="avatar-editor">
+          <div class="avatar-preview-wrap">
+            <div id="avatar-canvas-wrap">
+              <canvas id="avatar-preview" width="120" height="160"></canvas>
+            </div>
+          </div>
+          <div class="avatar-options">
+            <label>Skin</label>
+            <select id="avatar-skin">
+              <option value="default">Clásico</option>
+              <option value="dark">Oscuro</option>
+              <option value="light">Claro</option>
+              <option value="neon">Neón</option>
+            </select>
+            <label>Color</label>
+            <input type="color" id="avatar-color" value="#4a90d9">
+            <label>Sombrero</label>
+            <select id="avatar-hat">
+              <option value="none">Ninguno</option>
+              <option value="cap">Gorra</option>
+              <option value="crown">Corona</option>
+              <option value="tophat">Sombrero</option>
+            </select>
+            <label>Expresión</label>
+            <select id="avatar-face">
+              <option value="smile">Sonrisa</option>
+              <option value="cool">Fresco</option>
+              <option value="wink">Guiño</option>
+            </select>
+            <button type="button" id="avatar-save">Guardar avatar</button>
+          </div>
+        </div>
+      </section>
+      <!-- Sección Robux -->
+      <section id="section-robux" class="content-section">
+        <h3>Robux</h3>
+        <div class="robux-panel">
+          <p class="robux-balance">Tu balance: <strong id="robux-balance">0</strong> Robux</p>
+          <div class="promo-box">
+            <label>Código promocional</label>
+            <input type="text" id="promo-input" placeholder="Introduce el código">
+            <button type="button" id="promo-redeem">Canjear</button>
+            <p id="promo-result" class="promo-result"></p>
+          </div>
+        </div>
+      </section>
+      <!-- Sección Chat -->
+      <section id="section-chat" class="content-section">
+        <h3>Chat</h3>
+        <div class="chat-panel">
+          <div id="chat-messages" class="chat-messages"></div>
+          <div class="chat-input-wrap">
+            <input type="text" id="chat-input" placeholder="Escribe un mensaje..." maxlength="200">
+            <button type="button" id="chat-send">Enviar</button>
+          </div>
+          <p id="chat-error" class="chat-error"></p>
+        </div>
+      </section>
+      <!-- Sección Ajustes -->
+      <section id="section-settings" class="content-section">
+        <h3>Ajustes</h3>
+        <p>Cuenta: <strong id="settings-username"></strong></p>
+        <p>CorePlayBlox v1.0 — Todo funciona en local, sin APIs externas.</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Vista del juego (misma página, oculta hasta Play) -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <button type="button" id="game-back">Volver al menú</button>
+      <span id="game-title">Arena Multijugador</span>
+    </div>
+    <div class="game-wrap">
+      <canvas id="game-canvas" width="800" height="600"></canvas>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

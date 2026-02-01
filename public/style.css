@@ -1,0 +1,472 @@
+/* CorePlayBlox - Estilos globales */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #1a1a2e;
+  --bg-card: #16213e;
+  --accent: #e94560;
+  --accent-hover: #ff6b6b;
+  --text: #eee;
+  --text-muted: #aaa;
+  --success: #4ecca3;
+  --error: #e94560;
+  --robux: #9b59b6;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.hidden { display: none !important; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+}
+.screen.active {
+  display: flex;
+}
+
+/* ─── Auth ─── */
+#auth-screen {
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.auth-box {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-box h1 {
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+  font-size: 1.8rem;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+}
+
+#auth-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 0.6rem;
+  border: 1px solid var(--text-muted);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.auth-tab:hover { background: rgba(255,255,255,0.05); }
+.auth-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0f0f1a;
+  color: var(--text);
+  font-size: 1rem;
+}
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.auth-form button {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.auth-form button:hover { background: var(--accent-hover); }
+.auth-form button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-error {
+  margin-top: 0.75rem;
+  color: var(--error);
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+
+/* ─── Main menu ─── */
+.main-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid #333;
+}
+
+.main-header h2 {
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.robux-badge {
+  background: var(--robux);
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.username-badge {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+#btn-logout {
+  padding: 0.4rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+#btn-logout:hover { background: rgba(233,69,96,0.3); border-color: var(--accent); }
+
+.main-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 1rem;
+  background: #0f0f1a;
+  border-bottom: 1px solid #333;
+}
+
+.nav-btn {
+  padding: 0.6rem 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.nav-btn.active { color: var(--accent); background: rgba(233,69,96,0.2); }
+
+.main-content {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.content-section {
+  display: none;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.content-section.active { display: block; }
+
+.content-section h3 {
+  margin-bottom: 1rem;
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+
+/* ─── Games ─── */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.game-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.game-card-preview {
+  height: 140px;
+  background: linear-gradient(180deg, #0f3460 0%, #16213e 100%);
+}
+.game-card-preview.arena-preview {
+  background: linear-gradient(180deg, #2d1b4e 0%, #1a1a2e 100%);
+}
+
+.game-card h4 {
+  padding: 0.75rem 1rem 0.25rem;
+  font-size: 1.1rem;
+}
+.game-card p {
+  padding: 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.game-card .btn-play {
+  margin: 0 1rem 1rem;
+  width: calc(100% - 2rem);
+  padding: 0.7rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.game-card .btn-play:hover { background: var(--accent-hover); }
+
+/* ─── Avatar ─── */
+.avatar-editor {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.avatar-preview-wrap {
+  flex-shrink: 0;
+}
+
+#avatar-canvas-wrap {
+  background: #0f0f1a;
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid #333;
+}
+
+#avatar-preview {
+  display: block;
+  background: #1a1a2e;
+  border-radius: 4px;
+}
+
+.avatar-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 200px;
+}
+
+.avatar-options label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.avatar-options select,
+.avatar-options input[type="color"] {
+  padding: 0.5rem;
+  background: #0f0f1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+#avatar-color { height: 40px; cursor: pointer; }
+
+#avatar-save {
+  margin-top: 0.5rem;
+  padding: 0.7rem;
+  background: var(--success);
+  border: none;
+  border-radius: 8px;
+  color: #111;
+  font-weight: 600;
+  cursor: pointer;
+}
+#avatar-save:hover { filter: brightness(1.1); }
+
+/* ─── Robux ─── */
+.robux-panel {
+  background: var(--bg-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #333;
+  max-width: 400px;
+}
+
+.robux-balance {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+.robux-balance strong { color: var(--robux); }
+
+.promo-box label { display: block; margin-bottom: 0.25rem; font-size: 0.9rem; color: var(--text-muted); }
+.promo-box input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  background: #0f0f1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.promo-box button {
+  padding: 0.6rem 1.2rem;
+  background: var(--robux);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.promo-box button:hover { filter: brightness(1.15); }
+
+.promo-result {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+.promo-result.success { color: var(--success); }
+.promo-result.fail { color: var(--error); }
+
+/* ─── Chat ─── */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  height: 400px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chat-message {
+  padding: 0.5rem 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+.chat-message .sender { color: var(--accent); font-weight: 600; margin-right: 0.5rem; }
+
+.chat-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid #333;
+}
+
+#chat-input {
+  flex: 1;
+  padding: 0.6rem;
+  background: #0f0f1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+#chat-input:focus { outline: none; border-color: var(--accent); }
+
+#chat-send {
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+#chat-send:hover { background: var(--accent-hover); }
+
+.chat-error {
+  padding: 0 0.75rem 0.5rem;
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+/* ─── Game screen ─── */
+#game-screen {
+  background: #0f0f1a;
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid #333;
+}
+
+#game-back {
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+#game-back:hover { background: var(--accent-hover); }
+
+#game-title {
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.game-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+#game-canvas {
+  background: #1a1a2e;
+  border-radius: 8px;
+  border: 2px solid #333;
+  display: block;
+}
